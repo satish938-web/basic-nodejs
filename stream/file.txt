@@ -1,0 +1,26 @@
+
+const fs = require("fs");
+
+// fs --> createReadStream, createWriteStream
+
+// syntax for createReadStream --> createReadStream("path of the file", "encoding");
+
+// let res = createReadStream("./fs.js", "utf-8");
+//~ here, createReadStream(), internally emits an event named "data"
+// console.log(res); //? event --> readStream
+
+//? emit("event-name", data) --> using emit(), we can create an event.
+//? on("event-name", callback) --> using on(), we define what to do next.
+
+// res.on("data", (chunk) => {
+//   console.log(chunk);
+//   console.log("file read");
+// });
+
+// let payload = createReadStream("./fs.js", {
+//   highWaterMark: 100, // chunk --> 100 bytes (threshold), default value is 64kb (64*1024 bytes)
+//   encoding: "utf-8",
+// });
+
+// payload.on("data", (chunk) => {
+//   console.log(`chunk size --> ${c
